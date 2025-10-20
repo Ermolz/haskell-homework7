@@ -1,0 +1,30 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Set up GHC
+      uses: haskell/actions/setup@v2
+      with:
+        ghc-version: '9.4.8'
+        cabal-version: '3.10.1.0'
+        
+    - name: Build project
+      run: |
+        ghc -Wall -o test-runner Yermolovych07.hs C07SuffixTree.hs
+        
+    - name: Run tests
+      run: |
+        ./test-runner
+
